@@ -81,7 +81,7 @@ jobs:
 
   e2e-tests:
     name: E2E Tests (${{ matrix.browser }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: start-app
     strategy:
       fail-fast: false
