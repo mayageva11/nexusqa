@@ -14,6 +14,7 @@ export default defineConfig({
   reporter: [
     ['html', { outputFolder: 'playwright-report' }],
     ['allure-playwright', { outputFolder: 'allure-results', detail: true, suiteTitle: false }],
+    ['./reporters/claude-failure-analysis-reporter.ts', { outputFolder: 'allure-results' }],
     ['list'],
   ],
   use: {

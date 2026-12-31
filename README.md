@@ -165,7 +165,7 @@ O'Brien-Smith, Jr.   long.address+test@subdomain.example.com
 
 ### Requirements
 - Node.js 18 or higher
-- Anthropic API key is optional (only 3 tests use it — all others run without it)
+- Anthropic API key is optional — without it, Claude-assisted test data generation and failure analysis are skipped; all tests still run normally
 
 ### Start the app
 
@@ -241,7 +241,7 @@ nexusqa/
 |---|---|
 | Test framework | Playwright 1.49.1 |
 | Language | TypeScript 5 (strict mode) |
-| AI | Anthropic Claude API (`claude-sonnet-4-6`) |
+| AI | Anthropic Claude API (`claude-sonnet-5`) |
 | App backend | Node.js · Express · JWT |
 | App frontend | HTML · CSS · JavaScript · Chart.js |
 | CI/CD | GitHub Actions |

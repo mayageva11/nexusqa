@@ -5,7 +5,7 @@ const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 /** Uses Claude to generate realistic, edge-case-rich test users */
 export async function generateTestUsers(count: number): Promise<TestUser[]> {
   const response = await client.messages.create({
-    model: 'claude-sonnet-4-6',
+    model: 'claude-sonnet-5',
     max_tokens: 1024,
     messages: [
       {
@@ -28,7 +28,7 @@ export async function analyzeFailure(
   errorMessage: string
 ): Promise<FailureAnalysis> {
   const response = await client.messages.create({
-    model: 'claude-sonnet-4-6',
+    model: 'claude-sonnet-5',
     max_tokens: 512,
     messages: [
       {
@@ -50,7 +50,7 @@ Return ONLY valid JSON, no markdown:
 /** Converts a user story into a detailed QA test scenario */
 export async function generateTestScenario(userStory: string): Promise<TestScenario> {
   const response = await client.messages.create({
-    model: 'claude-sonnet-4-6',
+    model: 'claude-sonnet-5',
     max_tokens: 768,
     messages: [
       {
