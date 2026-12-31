@@ -47,27 +47,6 @@ Return ONLY valid JSON, no markdown:
   return JSON.parse(text) as FailureAnalysis;
 }
 
-/** Converts a user story into a detailed QA test scenario */
-export async function generateTestScenario(userStory: string): Promise<TestScenario> {
-  const response = await client.messages.create({
-    model: 'claude-sonnet-5',
-    max_tokens: 768,
-    messages: [
-      {
-        role: 'user',
-        content: `Convert this user story into a detailed QA test scenario with steps and assertions:
-"${userStory}"
-
-Return ONLY valid JSON, no markdown:
-{ "title": string, "preconditions": string[], "steps": string[], "assertions": string[], "edgeCases": string[] }`,
-      },
-    ],
-  });
-
-  const text = (response.content[0] as Anthropic.TextBlock).text;
-  return JSON.parse(text) as TestScenario;
-}
-
 export interface TestUser {
   name: string;
   email: string;
@@ -81,12 +60,4 @@ export interface FailureAnalysis {
   severity: 'flaky' | 'bug' | 'env';
   suggestedFix: string;
   isFlaky: boolean;
-}
-
-export interface TestScenario {
-  title: string;
-  preconditions: string[];
-  steps: string[];
-  assertions: string[];
-  edgeCases: string[];
 }

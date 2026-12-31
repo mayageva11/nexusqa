@@ -64,6 +64,20 @@ test.describe('User Management', () => {
     await expect(adminPage.getByText(email)).toBeVisible();
   });
 
+  test('should accept a new user with an AI-generated edge-case name and email', async ({
+    adminPage,
+    claudeGeneratedUsers,
+  }) => {
+    const generatedUser = claudeGeneratedUsers[0];
+    const email = `${Date.now()}.${generatedUser.email}`;
+    await usersPage.openAddModal();
+    await usersPage.fillUserForm(generatedUser.name, email, generatedUser.role);
+    await usersPage.submitUserForm();
+    await expect(usersPage.userModal).not.toBeVisible();
+    await usersPage.search(email);
+    await expect(adminPage.getByText(email)).toBeVisible();
+  });
+
   test('should show validation errors when submitting empty form', async ({ adminPage }) => {
     await usersPage.openAddModal();
     await usersPage.submitUserForm();

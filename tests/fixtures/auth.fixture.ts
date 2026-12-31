@@ -1,5 +1,6 @@
-import { test as base, Page } from '@playwright/test';
+import { Page } from '@playwright/test';
 import * as path from 'path';
+import { test as base } from './test-data.fixture';
 
 interface AuthFixtures {
   adminPage: Page;

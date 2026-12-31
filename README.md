@@ -146,18 +146,16 @@ Three workflows run in total:
 
 ## AI Integration — Claude API
 
-Three functions in `tests/helpers/claude-generator.ts` connect to the Anthropic Claude API at test runtime:
+Two functions in `tests/helpers/claude-generator.ts` connect to the Anthropic Claude API at test runtime:
 
-**`generateTestUsers(count)`** — produces realistic edge-case users instead of "Test User 1":
+**`generateTestUsers(count)`** — produces realistic edge-case users instead of "Test User 1", via the `claudeGeneratedUsers` fixture used in `user-management.spec.ts`:
 ```
 Ñoño García-López    user+tag@sub.domain.io
 张伟                  zhang.wei@company.co.uk
 O'Brien-Smith, Jr.   long.address+test@subdomain.example.com
 ```
 
-**`analyzeFailure(testName, errorMessage)`** — when a test fails in CI, Claude classifies it: is it a real bug, a flaky timeout, or an environment issue? The Allure report shows the diagnosis alongside the failure.
-
-**`generateTestScenario(userStory)`** — converts a plain-English user story into structured test steps, assertions, and edge cases.
+**`analyzeFailure(testName, errorMessage)`** — when a test fails in CI, a custom Playwright reporter (`tests/reporters/claude-failure-analysis-reporter.ts`) sends it to Claude, which classifies it: is it a real bug, a flaky timeout, or an environment issue? The diagnosis is attached to that test's Allure result.
 
 ---
 
